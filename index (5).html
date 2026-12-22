@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zara Chaudhary portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Zara Chaudhary, a frontend developer and computer science student. Dark design with lime accents and a large wide name in the hero, project cards, skills, experience timeline, an achievements section and contact links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: text-only hero, then stacked sections. Single dark look, as in the reference. */
+:root{--bg:#141412;--bg-2:#1b1b18;--line:#2e2e29;--fg:#f2f0e8;--muted:#a3a199;--accent:#c5f36b;--on:#141412;
+--f-display:'Syne','Arial Black',system-ui,sans-serif;--f-body:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1310px;margin:0 auto;padding-inline:clamp(0px,3vw,40px)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{font:800 1.7rem var(--f-display);text-decoration:none}.logo span{color:var(--accent)}
+nav ul{display:flex;align-items:center;gap:8px 40px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav ul a:hover{color:var(--accent)}
+nav ul a.btn{color:var(--on)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 28px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--fg);font:600 .95rem var(--f-body);letter-spacing:.04em;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.small{padding:9px 24px;text-transform:uppercase;font-size:.82rem;letter-spacing:.1em}
+
+.hero{padding-block:72px 88px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+h1{font-size:clamp(2.6rem,7.2vw,6.4rem);font-weight:800;letter-spacing:-.02em;margin-top:28px}
+h1 em{display:block;font-style:normal;color:var(--accent)}
+.role{display:flex;align-items:center;gap:16px;margin:28px 0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;color:var(--muted)}
+.role::before{content:"";width:36px;height:2px;background:var(--accent);flex:none}
+.lede{max-width:32em;font-size:1.2rem;color:var(--muted);margin:0}
+.tagrow{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0}
+.tagrow span{border:1px solid var(--line);padding:6px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.coords{margin-top:36px;color:var(--muted);font-size:.78rem;letter-spacing:.14em}
+main>section{padding-block:80px;border-top:1px solid var(--line)}
+.label{display:block;color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;text-wrap:balance}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.about>div{min-width:0}.about p{color:var(--muted)}
+.facts{margin:0;align-self:start}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{display:flex;flex-direction:column;gap:14px;background:var(--bg-2);border:1px solid var(--line);padding:28px;min-width:0}
+.card:hover{border-color:var(--accent)}
+.card.feature{grid-column:1/-1}
+.card h3{font-size:1.35rem;line-height:1.2}
+.card p{margin:0;color:var(--muted)}
+.pill{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat b{display:block;font:800 1.8rem var(--f-display);color:var(--accent)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.tags,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tags{margin-top:auto}
+.tags span,.chips span{border:1px solid var(--line);padding:3px 12px;font-size:.8rem;color:var(--muted)}
+.chips span{padding:8px 16px;font-size:.92rem;color:var(--fg)}
+.more{color:var(--muted)}.more a{color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.skills h3{font-size:1.05rem;margin-bottom:16px}
+.tl{margin-top:40px;border-left:1px solid var(--line)}
+.job{padding:0 0 36px 28px;position:relative}
+.job::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--accent)}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.job h3{font-size:1.2rem}.when{color:var(--muted);font-size:.85rem}
+.org{color:var(--accent)}.job ul{color:var(--muted);padding-left:18px;margin:8px 0 0}
+.ach{margin-top:32px;border-left:2px solid var(--accent);padding-left:24px}
+.ach h3{font-size:1.25rem;line-height:1.3}.ach p{color:var(--muted);margin:8px 0 0}
+#contact h2{font-size:clamp(2rem,6vw,4.6rem)}#contact h2 em{font-style:normal;color:var(--accent)}
+#contact p{color:var(--muted)}
+.mail,.links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.mail code{font:500 1rem var(--f-body);border:1px solid var(--line);padding:13px 18px;overflow-wrap:anywhere;user-select:all}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.85rem}
+@media(max-width:900px){
+ .about{grid-template-columns:minmax(0,1fr)}
+ .grid,.skills{grid-template-columns:minmax(0,1fr)}
+ nav .wrap{flex-wrap:wrap;gap:8px}
+ nav ul{flex-wrap:wrap;gap:4px 16px}
+ nav ul li.talk{display:none}
+ main>section{padding-block:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">ZC<span>.</span></a><ul>
+<li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
+<li class="talk"><a class="btn primary small" href="#contact">Let's talk</a></li></ul></div></nav>
+<div class="wrap">
+<header class="hero" id="top"><div>
+<div class="eyebrow">Lahore, Pakistan</div>
+<h1>Zara <em>Chaudhary</em></h1>
+<div class="role">Frontend &amp; React Developer</div>
+<p class="lede">I build responsive, React-powered web interfaces. BSCS student at UMT, curious about AI and blockchain.</p>
+<div class="tagrow"><span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Responsive design</span></div>
+<div class="cta"><a class="btn primary" href="#projects">Explore my work &rarr;</a><a class="btn" href="Zara-Chaudhary-CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<div class="coords">31.5204&deg; N &mdash; 74.3587&deg; E</div>
+</div>
+</header>
+<main>
+<section id="about">
+    <div class="about">
+      <div>
+        <span class="label">About</span>
+        <h2>Code that looks good and works for everyone.</h2>
+        <p style="margin-top:22px">I turn designs into clean, working web pages with HTML, CSS, JavaScript and React.</p>
+        <p>I am studying Computer Science at the University of Management and Technology, graduating in 2027. Alongside my degree I work remotely as a frontend developer, and I recently completed an internship at AxioLink Systems.</p>
+        <p>I also lead the UMT Programming Club and volunteer as a tutor for beginner computer science classes. I am looking for Junior Frontend or React Developer roles and internships.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Frontend Developer</dd></div>
+        <div><dt>Now</dt><dd>Pikessosfts (remote)</dd></div>
+        <div><dt>Degree</dt><dd>BSCS, UMT Lahore</dd></div>
+        <div><dt>Graduating</dt><dd>2027</dd></div>
+        <div><dt>Languages</dt><dd>English, Urdu</dd></div>
+        <div><dt>Interests</dt><dd>AI, Machine Learning, Computer Vision</dd></div>
+      </dl>
+    </div>
+  </section>
+<section id="projects">
+    <span class="label">Projects</span>
+    <h2>Things I have built</h2>
+    <div class="grid">
+      <article class="card feature">
+        <span class="pill done">Final Year Project · AI</span>
+        <h3>DeepFakeShield</h3>
+        <p>A deepfake and synthetic media detection system that classifies images and video as Real, Fake or AI-Generated. Built with PyTorch models, a FastAPI backend, a React frontend and a Gemma Vision based forensic explanation, with video frame analysis and webcam capture.</p>
+        <div class="stats">
+          <div class="stat"><b>95.83%</b><span>validation accuracy (XceptionNet)</span></div>
+          <div class="stat"><b>3</b><span>model architectures</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto">
+          <div class="tags" style="margin-top:0"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>React.js</span><span>OpenCV</span><span>Docker</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/DeepFakeShield">View on GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="card feature">
+        <span class="pill live">Featured · Web App</span>
+        <h3>Honysta (formerly ConnectHub)</h3>
+        <p>An intentional, anti-addiction social networking platform built with React 18, React Router, and Vite. Gives users direct feed control via 5 custom feed modes, a Rejection Shield to permanently filter unwanted posts, hashtags, keywords, or creators, and mindful guardrails like session timers, post batch limits, daily intention prompts, and low-stimulation Calm Mode—supporting both localStorage Demo Mode and Firebase.</p>
+        <div class="stats">
+          <div class="stat"><b>5</b><span>custom feed modes</span></div>
+          <div class="stat"><b>2</b><span>modes: Demo &amp; Firebase</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto">
+          <div class="tags" style="margin-top:0"><span>React.js</span><span>React Router</span><span>Vite</span><span>Firebase</span><span>CSS3</span></div>
+          <a class="btn" style="padding:8px 14px;font-size:.85rem" href="https://github.com/zara-chaudhary/connecthub-project" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+
+      <article class="card feature">
+        <span class="pill done">Business analytics</span>
+        <h3>E-Commerce Sales &amp; Customer Analytics</h3>
+        <p>Analysis of a business and e-commerce dataset covering sales, profit, discounts, customer segments, returns and product categories, to find what drives revenue and where margin is lost.</p>
+        <div class="stats">
+          <div class="stat"><b>30,000</b><span>rows</span></div>
+          <div class="stat"><b>41</b><span>columns</span></div>
+        </div>
+        <div class="tags"><span>Data analysis</span><span>Sales</span><span>Profit</span><span>Discounts</span><span>Customer segments</span><span>Returns</span></div>
+      </article>
+
+      <article class="card">
+        <span class="pill done">Full stack</span>
+        <h3>Easy.pk Delivery Marketplace</h3>
+        <p>A multi-vendor delivery marketplace with Admin, Seller, Rider and Buyer roles, checkout, real-time chat and nearby rider allocation.</p>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Socket.io</span></div>
+        <a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/EasyPK-REAL-Fullstack-Checkout-NEON-UI-v9">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <span class="pill done">Web App</span>
+        <h3>Invoice &amp; Quote Generator</h3>
+        <p>Creates client quotes with automatic pricing, tax, discount and deposit calculations, a live preview, reusable templates and Word export.</p>
+        <div class="tags"><span>React.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span></div>
+        <a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/Invoice">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <span class="pill live">In progress</span>
+        <h3>Blockchain Secure Voting System</h3>
+        <p>A secure electronic voting platform on blockchain for transparency and data integrity, with AI-based facial verification for voters and an AI chatbot to guide users.</p>
+        <div class="tags"><span>Blockchain</span><span>AI</span><span>Facial verification</span><span>Chatbot</span></div>
+      </article>
+
+      <article class="card">
+        <span class="pill done">Completed</span>
+        <h3>Phone Book Directory</h3>
+        <p>A contact directory with search, backup and restore, and duplicate detection. Validation checks and server-side logic keep every record accurate.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span></div>
+      </article>
+
+      <article class="card">
+        <span class="pill done">Completed</span>
+        <h3>Restaurant Management System</h3>
+        <p>Order, billing and inventory management built with object-oriented design, with file handling to store data consistently.</p>
+        <div class="tags"><span>C++</span><span>OOP</span><span>File handling</span></div>
+      </article>
+    </div>
+    <p class="more">More code and experiments on <a href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">my GitHub</a>.</p>
+  </section>
+<section id="skills">
+    <span class="label">Skills</span>
+    <h2>My toolkit</h2>
+    <div class="skills">
+      <section><h3>Frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>React Router</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span><span>Responsive design</span></div></section>
+      <section><h3>Backend &amp; Cloud</h3><div class="chips"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>FastAPI</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Firebase</span><span>Supabase</span><span>PHP</span></div></section>
+      <section><h3>Tools &amp; core CS</h3><div class="chips"><span>Git &amp; GitHub</span><span>Python</span><span>PyTorch</span><span>C++</span><span>OOP</span><span>Data Structures &amp; Algorithms</span><span>Operating Systems</span><span>Software Engineering</span></div></section>
+    </div>
+  </section>
+<section id="experience">
+    <span class="label">Experience</span>
+    <h2>Where I have worked</h2>
+    <div class="tl">
+      <article class="job now">
+        <header><h3>Frontend Developer</h3><span class="when">2026 – Present · Remote</span></header>
+        <div class="org">Pikessosfts</div>
+        <ul>
+          <li>Working remotely as part of the Pikessosfts team, building and improving responsive web interfaces.</li>
+          <li>Developing clean, reusable UI components with HTML, CSS, JavaScript and React.js.</li>
+          <li>Collaborating with teammates to deliver features and keep UI quality consistent.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <header><h3>Frontend Developer Intern</h3><span class="when">Aug 2026 – Oct 2026 · Remote · Completed</span></header>
+        <div class="org">AxioLink Systems</div>
+        <ul>
+          <li>Built responsive, user-friendly websites using HTML5, CSS3, JavaScript, and React.js.</li>
+          <li>Converted designs into clean, working web pages.</li>
+          <li>Worked remotely with the team and helped improve website performance and UI.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+<section id="achievements">
+    <span class="label">Achievements</span>
+    <h2>Certifications</h2>
+    <div class="ach" style="margin-top:18px">
+      <h3>Web Development &amp; Software Development</h3>
+      <p>Certificate of Appreciation, PNY Trainings, Lahore. One year course: HTML, CSS, JavaScript, React, Node. 16 Oct 2024</p>
+    </div>
+    <div class="ach" style="margin-top:18px">
+      <h3>Orientation Leader, UMT Orientation Fall 2025</h3>
+      <p>Certificate of Appreciation, University of Management and Technology, Lahore. 7–11 Oct 2025</p>
+    </div>
+    <div class="ach" style="margin-top:18px">
+      <h3>COMPEC 2026</h3>
+      <p>Certificate of Participation, 23rd All Pakistan Computer Project Exhibition, NUST College of E&amp;ME</p>
+    </div>
+    <div class="ach" style="margin-top:18px">
+      <h3>AI Hackathon, ATT XR Hackathon 3.0</h3>
+      <p>Certificate of Participation, Forman Christian College (FCCU) Computer Science Club</p>
+    </div>
+  </section>
+<section id="contact">
+    <span class="label">Contact</span>
+    <h2>Let's build<br>something <em>together.</em></h2>
+    <p>I am open to junior frontend and React roles and internships. Send me a message.</p>
+    <div class="mail">
+      <code id="email">zarachaudhary328@gmail.com</code>
+      <button class="btn primary" id="copy" type="button">Copy email</button>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/zara-chaudhary-a74939287" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+<footer>Zara Chaudhary &middot; Lahore, Pakistan</footer>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('copy');
+btn.addEventListener('click',function(){
+ var el=document.getElementById('email');
+ function fb(){getSelection().selectAllChildren(el);btn.textContent='Press Ctrl+C';}
+ try{navigator.clipboard.writeText(el.textContent).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email';},1800);},fb);}catch(e){fb();}
+});
+})();
+</script>
+</body>
+</html>
