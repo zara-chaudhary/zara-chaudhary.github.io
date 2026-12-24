@@ -90,11 +90,93 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
  main>section{padding-block:56px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* compact sizing */
+body{font-size:15px;line-height:1.6}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+.wrap{max-width:1100px}
+nav .wrap{padding-block:12px}.logo{font-size:1.35rem}
+nav ul{gap:8px 26px}nav ul a{font-size:.88rem}
+.btn{padding:10px 20px;font-size:.86rem}.small{padding:7px 18px;font-size:.74rem}
+.hero{padding-block:44px 48px}
+h1{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-top:16px}
+h1 em{display:inline}
+.role{margin:16px 0;font-size:.78rem}
+.lede{font-size:1rem}
+.tagrow{margin:18px 0;gap:8px}.tagrow span{font-size:.7rem;padding:4px 11px}
+main>section{padding-block:48px}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.label{font-size:.7rem;margin-bottom:8px}
+.about{gap:36px}.about p{margin:12px 0 0}
+.facts div{padding-block:9px;font-size:.85rem}
+
+/* specialization + approach */
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.spec div{background:var(--bg-2);border:1px solid var(--line);border-top:2px solid var(--accent);padding:16px 18px}
+.spec h3{font-size:1rem;margin-bottom:6px}.spec p{margin:0;color:var(--muted);font-size:.88rem}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:18px 0 0;counter-reset:s;font-size:.85rem}
+.steps li{counter-increment:s}
+.steps li::before{content:"0" counter(s);color:var(--accent);font-weight:600;margin-right:7px}
+
+/* swipe rows */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:38px;height:38px;padding:0;justify-content:center}
+.arrows button:disabled{opacity:.35;cursor:default}
+.rail{scroll-behavior:smooth;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px)/2);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail>*{scroll-snap-align:start;min-width:0}
+.card{padding:20px;gap:10px}.card h3{font-size:1.1rem}
+.card p{font-size:.88rem}
+.card ul{margin:0;padding-left:17px;color:var(--muted);font-size:.84rem}
+.pill{font-size:.66rem}
+.tags span{font-size:.72rem;padding:1px 8px}
+.card .btn{align-self:flex-start;padding:7px 14px;font-size:.8rem}
+.more{font-size:.85rem;margin-bottom:0}
+
+/* toolkit */
+.kit{margin:24px 0 0;border-top:1px solid var(--line)}
+.kit div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding-block:13px;border-bottom:1px solid var(--line)}
+.kit dt{font:700 .9rem var(--f-display);color:var(--accent)}
+.kit dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 0;font-size:.9rem}
+.kit dd span:not(:last-child)::after{content:"/";color:var(--muted);opacity:.5;margin-inline:10px}
+
+.tl{margin-top:24px;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.job{padding:18px 20px;background:var(--bg-2);border:1px solid var(--line)}
+.job::before{display:none}.job h3{font-size:1.02rem}.when,.org{font-size:.82rem}
+.job ul{font-size:.85rem}
+.certs{grid-auto-columns:calc((100% - 42px)/4)}
+.ach{margin:0;padding:2px 0 2px 14px}.ach h3{font-size:.95rem}.ach p{font-size:.82rem}
+
+#contact h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}#contact h2 br{display:none}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.social a{flex:1 1 140px;display:block;text-decoration:none;border:1px solid var(--line);background:var(--bg-2);padding:13px 16px;min-width:0}
+.social a:hover{border-color:var(--accent)}
+.social b{display:block;color:var(--accent);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.social span{font-size:.85rem;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:20px}
+footer div{display:flex;flex-wrap:wrap;gap:16px}
+
+@media(max-width:900px){
+ nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}
+ nav .wrap{gap:4px}
+ .hero{padding-block:24px 30px}
+ .coords{display:none}
+ main>section{padding-block:32px}
+ .about{gap:16px}
+ .facts{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .facts div{display:block}.facts dd{text-align:left}
+ .rail,.spec,.tl{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory}
+ .spec,.tl{grid-template-columns:none;padding-bottom:8px}
+ .spec>*,.tl>*{scroll-snap-align:start;min-width:0}
+ .certs{grid-auto-columns:72%}
+ .kit div{grid-template-columns:minmax(0,1fr)}
+ .social{gap:8px}
+}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">ZC<span>.</span></a><ul>
-<li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#about">About</a></li><li><a href="#specialization">Focus</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
 <li class="talk"><a class="btn primary small" href="#contact">Let's talk</a></li></ul></div></nav>
 <div class="wrap">
 <header class="hero" id="top"><div>
@@ -127,66 +209,65 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
       </dl>
     </div>
   </section>
+<section id="specialization">
+<span class="label">Specialization</span>
+<h2>Frontend development with React</h2>
+<div class="spec">
+<div><h3>Interfaces</h3><p>Responsive pages and reusable React components, built from design mockups.</p></div>
+<div><h3>App integration</h3><p>Connecting frontends to Firebase, Supabase, REST APIs and FastAPI.</p></div>
+<div><h3>Build &amp; deployment</h3><p>Git and GitHub for version control, Vite for builds, Docker for containers, GitHub Pages for this portfolio.</p></div>
+</div>
+<ol class="steps"><li>Understand the design</li><li>Build components</li><li>Make it responsive</li><li>Version and deploy</li></ol>
+</section>
 <section id="projects">
-    <span class="label">Projects</span>
-    <h2>Things I have built</h2>
-    <div class="grid">
-      <article class="card feature">
-        <span class="pill done">Final Year Project · AI</span>
-        <h3>DeepFakeShield</h3>
-        <p>A deepfake and synthetic media detection system that classifies images and video as Real, Fake or AI-Generated. Built with PyTorch models, a FastAPI backend, a React frontend and a Gemma Vision based forensic explanation, with video frame analysis and webcam capture.</p>
-        <div class="stats">
-          <div class="stat"><b>95.83%</b><span>validation accuracy (XceptionNet)</span></div>
-          <div class="stat"><b>3</b><span>model architectures</span></div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto">
-          <div class="tags" style="margin-top:0"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>React.js</span><span>OpenCV</span><span>Docker</span></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/DeepFakeShield">View on GitHub</a></div>
-        </div>
-      </article>
-
-      <article class="card feature">
-        <span class="pill live">Featured · Web App</span>
-        <h3>Honysta (formerly ConnectHub)</h3>
-        <p>An intentional, anti-addiction social networking platform built with React 18, React Router, and Vite. Gives users direct feed control via 5 custom feed modes, a Rejection Shield to permanently filter unwanted posts, hashtags, keywords, or creators, and mindful guardrails like session timers, post batch limits, daily intention prompts, and low-stimulation Calm Mode—supporting both localStorage Demo Mode and Firebase.</p>
-        <div class="stats">
-          <div class="stat"><b>5</b><span>custom feed modes</span></div>
-          <div class="stat"><b>2</b><span>modes: Demo &amp; Firebase</span></div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto">
-          <div class="tags" style="margin-top:0"><span>React.js</span><span>React Router</span><span>Vite</span><span>Firebase</span><span>CSS3</span></div>
-          <a class="btn" style="padding:8px 14px;font-size:.85rem" href="https://github.com/zara-chaudhary/connecthub-project" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="pill done">Full stack</span>
-        <h3>Easy.pk Delivery Marketplace</h3>
-        <p>A multi-vendor delivery marketplace with Admin, Seller, Rider and Buyer roles, checkout, real-time chat and nearby rider allocation.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Socket.io</span></div>
-        <a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/EasyPK-REAL-Fullstack-Checkout-NEON-UI-v9">View on GitHub</a>
-      </article>
-
-      <article class="card">
-        <span class="pill done">Web App</span>
-        <h3>Invoice &amp; Quote Generator</h3>
-        <p>Creates client quotes with automatic pricing, tax, discount and deposit calculations, a live preview, reusable templates and Word export.</p>
-        <div class="tags"><span>React.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span></div>
-        <a class="btn" style="padding:8px 14px;font-size:.85rem" target="_blank" rel="noopener" href="https://github.com/zara-chaudhary/Invoice">View on GitHub</a>
-      </article>
-
-    </div>
-    <p class="more">More code and experiments on <a href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">my GitHub</a>.</p>
-  </section>
+<div class="head"><div><span class="label">Projects</span><h2>Things I have built</h2></div><div class="arrows"><button class="btn" type="button" data-rail="work" data-dir="-1" aria-label="Previous project">&larr;</button><button class="btn" type="button" data-rail="work" data-dir="1" aria-label="Next project">&rarr;</button></div></div>
+<div class="rail" id="work" tabindex="0">
+<article class="card">
+<span class="pill">Final Year Project · AI</span>
+<h3>DeepFakeShield</h3>
+<p>Deepfake and synthetic media detection that classifies images and video as Real, Fake or AI-Generated.</p>
+<ul><li>95.83% validation accuracy with XceptionNet</li><li>Frame-by-frame video analysis and webcam capture</li><li>Gemma Vision forensic explanations</li></ul>
+<div class="tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>React.js</span><span>OpenCV</span><span>Docker</span></div>
+<a class="btn" href="https://github.com/zara-chaudhary/DeepFakeShield" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+</article>
+<article class="card">
+<span class="pill">Web App · Social</span>
+<h3>Honysta (formerly ConnectHub)</h3>
+<p>An intentional, anti-addiction social network that gives users control of their feed.</p>
+<ul><li>5 custom feed modes and a Rejection Shield filter</li><li>Session timers, post limits and Calm Mode</li><li>Demo Mode and Firebase mode</li></ul>
+<div class="tags"><span>React.js</span><span>React Router</span><span>Vite</span><span>Firebase</span><span>CSS3</span></div>
+<a class="btn" href="https://github.com/zara-chaudhary/connecthub-project" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+</article>
+<article class="card">
+<span class="pill">Full Stack · Marketplace</span>
+<h3>Easy.pk Delivery Marketplace</h3>
+<p>A multi-vendor delivery marketplace connecting buyers, sellers and riders.</p>
+<ul><li>Admin, Seller, Rider and Buyer roles</li><li>Checkout and real-time chat</li><li>Nearby rider allocation</li></ul>
+<div class="tags"><span>Next.js</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Socket.io</span></div>
+<a class="btn" href="https://github.com/zara-chaudhary/EasyPK-REAL-Fullstack-Checkout-NEON-UI-v9" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+</article>
+<article class="card">
+<span class="pill">Web App · Business</span>
+<h3>Invoice &amp; Quote Generator</h3>
+<p>A tool for creating client quotes with automatic pricing and a live preview.</p>
+<ul><li>Tax, discount and deposit calculations</li><li>Reusable quote templates</li><li>Word export</li></ul>
+<div class="tags"><span>React.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span></div>
+<a class="btn" href="https://github.com/zara-chaudhary/Invoice" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+</article>
+</div>
+<p class="more">More code on <a href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">my GitHub</a>.</p>
+</section>
 <section id="skills">
-    <span class="label">Skills</span>
-    <h2>My toolkit</h2>
-    <div class="skills">
-      <section><h3>Frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>React Router</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span><span>Responsive design</span></div></section>
-      <section><h3>Backend &amp; Cloud</h3><div class="chips"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>FastAPI</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Firebase</span><span>Supabase</span></div></section>
-      <section><h3>Tools &amp; core CS</h3><div class="chips"><span>Git &amp; GitHub</span><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>Docker</span><span>C++</span><span>OOP</span><span>Data Structures &amp; Algorithms</span><span>Operating Systems</span><span>Software Engineering</span></div></section>
-    </div>
-  </section>
+<span class="label">Skills</span>
+<h2>My toolkit</h2>
+<dl class="kit">
+<div><dt>Frontend</dt><dd><span>HTML5</span><span>CSS3</span><span>React.js</span><span>React Router</span><span>Next.js</span><span>Tailwind CSS</span><span>Vite</span><span>Responsive design</span></dd></div>
+<div><dt>Languages</dt><dd><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C++</span></dd></div>
+<div><dt>Backend &amp; Cloud</dt><dd><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>FastAPI</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>Firebase</span><span>Supabase</span></dd></div>
+<div><dt>Tools</dt><dd><span>Git</span><span>GitHub</span><span>Docker</span><span>PyTorch</span><span>OpenCV</span></dd></div>
+<div><dt>Core CS</dt><dd><span>OOP</span><span>Data Structures &amp; Algorithms</span><span>Operating Systems</span><span>Software Engineering</span></dd></div>
+</dl>
+</section>
 <section id="experience">
     <span class="label">Experience</span>
     <h2>Where I have worked</h2>
@@ -212,40 +293,34 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     </div>
   </section>
 <section id="achievements">
-    <span class="label">Achievements</span>
-    <h2>Certifications</h2>
-    <div class="ach" style="margin-top:18px">
+<div class="head"><div><span class="label">Achievements</span><h2>Certifications</h2></div></div>
+<div class="rail certs" tabindex="0">
+<div class="ach">
       <h3>Web Development &amp; Software Development</h3>
       <p>Certificate of Appreciation, PNY Trainings, Lahore. One year course: HTML, CSS, JavaScript, React, Node. 16 Oct 2024</p>
-    </div>
-    <div class="ach" style="margin-top:18px">
+    </div><div class="ach">
       <h3>Orientation Leader, UMT Orientation Fall 2025</h3>
       <p>Certificate of Appreciation, University of Management and Technology, Lahore. 7–11 Oct 2025</p>
-    </div>
-    <div class="ach" style="margin-top:18px">
+    </div><div class="ach">
       <h3>COMPEC 2026</h3>
       <p>Certificate of Participation, 23rd All Pakistan Computer Project Exhibition, NUST College of E&amp;ME</p>
-    </div>
-    <div class="ach" style="margin-top:18px">
+    </div><div class="ach">
       <h3>AI Hackathon, ATT XR Hackathon 3.0</h3>
       <p>Certificate of Participation, Forman Christian College (FCCU) Computer Science Club</p>
     </div>
-  </section>
+</div>
+</section>
 <section id="contact">
-    <span class="label">Contact</span>
-    <h2>Let's build<br>something <em>together.</em></h2>
-    <p>I am open to junior frontend and React roles and internships. Send me a message.</p>
-    <div class="mail">
-      <code id="email">zarachaudhary328@gmail.com</code>
-      <button class="btn primary" id="copy" type="button">Copy email</button>
-    </div>
-    <div class="links">
-      <a class="btn" href="https://www.linkedin.com/in/zara-chaudhary-a74939287" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </section>
+<span class="label">Contact</span>
+<h2>Let's build something <em>together.</em></h2>
+<p>I am open to junior frontend and React roles and internships.</p>
+<div class="social">
+<a href="mailto:zarachaudhary328@gmail.com"><b>Email &#8599;</b><span>zarachaudhary328@gmail.com</span></a><a href="tel:+923241074514"><b>Phone &#8599;</b><span>0324 1074514</span></a><a href="https://wa.me/923241074514" target="_blank" rel="noopener"><b>WhatsApp &#8599;</b><span>Send a message</span></a><a href="https://www.linkedin.com/in/zara-chaudhary-a74939287" target="_blank" rel="noopener"><b>LinkedIn &#8599;</b><span>zara-chaudhary</span></a><a href="https://github.com/zara-chaudhary" target="_blank" rel="noopener"><b>GitHub &#8599;</b><span>zara-chaudhary</span></a>
+</div>
+<div class="mail"><code id="email">zarachaudhary328@gmail.com</code><button class="btn primary" id="copy" type="button">Copy email</button></div>
+</section>
 </main>
-<footer>Zara Chaudhary &middot; Lahore, Pakistan</footer>
+<footer><span>Zara Chaudhary &middot; Lahore, Pakistan</span><div><a href="mailto:zarachaudhary328@gmail.com">Email</a><a href="tel:+923241074514">Phone</a><a href="https://wa.me/923241074514" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/zara-chaudhary-a74939287" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/zara-chaudhary" target="_blank" rel="noopener">GitHub</a></div></footer>
 </div>
 <script>
 (function(){
@@ -254,6 +329,12 @@ btn.addEventListener('click',function(){
  var el=document.getElementById('email');
  function fb(){getSelection().selectAllChildren(el);btn.textContent='Press Ctrl+C';}
  try{navigator.clipboard.writeText(el.textContent).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email';},1800);},fb);}catch(e){fb();}
+});
+document.querySelectorAll('[data-rail]').forEach(function(b){
+ var r=document.getElementById(b.dataset.rail),d=+b.dataset.dir;
+ function u(){b.disabled=d<0?r.scrollLeft<4:r.scrollLeft+r.clientWidth>r.scrollWidth-4;}
+ b.addEventListener('click',function(){r.scrollBy({left:d*(r.firstElementChild.offsetWidth+14)});});
+ r.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
 });
 })();
 </script>
